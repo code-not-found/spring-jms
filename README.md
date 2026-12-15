@@ -34,7 +34,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring JMS JmsTemplate Example](spring-jms-jmstemplate/README.md) | Send and synchronously receive with `JmsTemplate` and the new `JmsClient`: a request and reply matched with a correlation ID, a message selector and a receive timeout | Up to date |
-| [Spring JMS Listener Example](spring-jms-listener/README.md) | The listener containers behind `@JmsListener` and how to configure them | Being updated |
+| [Spring JMS Listener Example](spring-jms-listener/README.md) | The listener containers behind `@JmsListener`: the default and the simple container, their configuration, and a `MessageListener` registered in code | Up to date |
 | [Spring JMS Annotations Example](spring-jms-annotations/README.md) | What a `@JmsListener` method can do: headers, replies with `@SendTo`, concurrency, and starting and stopping a listener | Being updated |
 
 ### Messages

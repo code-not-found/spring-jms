@@ -1,7 +1,13 @@
-activemq:
-  broker-url: tcp://localhost:61616
+spring:
+  activemq:
+    broker-url: tcp://localhost:61616
+  jms:
+    listener:
+      # the default container factory starts 3 consumers per listener, and up to 10 when busy
+      min-concurrency: 3
+      max-concurrency: 10
 
-destination:
-  order: order.q
-  status1: status1.q
-  status2: status2.q
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

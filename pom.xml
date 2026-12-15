@@ -21,6 +21,7 @@
     <module>spring-jms-activemq-hello-world</module>
     <module>spring-jms-artemis-hello-world</module>
     <module>spring-jms-jmstemplate</module>
+    <module>spring-jms-listener</module>
   </modules>
 
 </project>

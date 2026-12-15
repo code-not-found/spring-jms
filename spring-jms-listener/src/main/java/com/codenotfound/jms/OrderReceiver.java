@@ -2,8 +2,6 @@ package com.codenotfound.jms;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.stereotype.Component;
@@ -11,23 +9,23 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrderReceiver {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(OrderReceiver.class);
+  public static final String ORDER_QUEUE = "order.q";
+  public static final String STATUS1_QUEUE = "status1.q";
+  public static final String STATUS2_QUEUE = "status2.q";
 
-  @Value("${destination.status1}")
-  private String status1Destination;
+  private static final Logger LOGGER = LoggerFactory.getLogger(OrderReceiver.class);
 
-  @Value("${destination.status2}")
-  private String status2Destination;
+  private final JmsTemplate jmsTemplate;
 
-  @Autowired
-  JmsTemplate jmsTemplate;
+  public OrderReceiver(JmsTemplate jmsTemplate) {
+    this.jmsTemplate = jmsTemplate;
+  }
 
-  @JmsListener(destination = "${destination.order}",
-      containerFactory = "orderDefaultJmsListenerContainerFactory")
+  // no containerFactory: uses the jmsListenerContainerFactory of Spring Boot
+  @JmsListener(id = "order", destination = ORDER_QUEUE)
   public void receiveOrder(String order) {
     LOGGER.info("received order='{}'", order);
-    jmsTemplate.convertAndSend(status1Destination, "Accepted");
-    jmsTemplate.convertAndSend(status2Destination, "Accepted");
+    jmsTemplate.convertAndSend(STATUS1_QUEUE, "Accepted");
+    jmsTemplate.convertAndSend(STATUS2_QUEUE, "Accepted");
   }
 }
