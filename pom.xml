@@ -24,6 +24,7 @@
     <module>spring-jms-listener</module>
     <module>spring-jms-annotations</module>
     <module>spring-jms-message-converter</module>
+    <module>spring-jms-message-selector</module>
   </modules>
 
 </project>

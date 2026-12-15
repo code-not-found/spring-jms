@@ -1,39 +1,26 @@
 package com.codenotfound.jms;
 
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.jms.core.JmsClient;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Sender {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(Sender.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(Sender.class);
 
-  @Autowired
-  private JmsTemplate jmsTemplate;
+  private final JmsClient jmsClient;
 
-  public void send(String destination, String message,
-      boolean isHighPriority) {
-    LOGGER.info("sending message='{}' with highPriority='{}'",
-        message, isHighPriority);
+  public Sender(JmsClient jmsClient) {
+    this.jmsClient = jmsClient;
+  }
 
-    if (isHighPriority) {
-      jmsTemplate.convertAndSend(destination, message,
-          messagePostProcessor -> {
-            messagePostProcessor.setStringProperty("priority",
-                "high");
-            return messagePostProcessor;
-          });
-    } else {
-      jmsTemplate.convertAndSend(destination, message,
-          messagePostProcessor -> {
-            messagePostProcessor.setStringProperty("priority",
-                "low");
-            return messagePostProcessor;
-          });
-    }
+  public void send(String order, String country, int amount) {
+    LOGGER.info("sending order='{}' with country='{}' and amount='{}'", order, country, amount);
+    // the headers become JMS properties of the message, so a selector can use them
+    jmsClient.destination(OrderListener.ORDER_QUEUE)
+        .send(order, Map.of("country", country, "amount", amount));
   }
 }
