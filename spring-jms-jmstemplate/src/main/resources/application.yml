@@ -1,6 +1,14 @@
-activemq:
-  broker-url: tcp://localhost:61616
+spring:
+  activemq:
+    broker-url: tcp://localhost:61616
+  jms:
+    template:
+      # where convertAndSend() sends to when we don't name a destination
+      default-destination: order.q
+      # how long a receive waits for a message before it gives up
+      receive-timeout: 5s
 
-destination:
-  order: order.q
-  status: status.q
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

@@ -1,6 +1,12 @@
 spring:
   activemq:
     broker-url: tcp://localhost:61616
+  jms:
+    template:
+      # how long sendAndReceive() waits for the reply
+      receive-timeout: 5s
 
-destination:
-  boot: boot.q
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

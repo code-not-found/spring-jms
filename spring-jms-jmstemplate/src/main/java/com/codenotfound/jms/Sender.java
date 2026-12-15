@@ -1,48 +1,43 @@
 package com.codenotfound.jms;
 
-import java.util.concurrent.atomic.AtomicReference;
-import javax.jms.Destination;
-import javax.jms.JMSException;
-import javax.jms.Message;
+import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jms.core.JmsTemplate;
 import org.springframework.stereotype.Component;
 
 @Component
 public class Sender {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(Sender.class);
+  public static final String STATUS_QUEUE = "status.q";
 
-  @Autowired
-  private Destination statusDestination;
+  private static final Logger LOGGER = LoggerFactory.getLogger(Sender.class);
 
-  @Autowired
-  private JmsTemplate jmsTemplate;
+  private final JmsTemplate jmsTemplate;
 
-  public String sendOrder(String orderNumber) throws JMSException {
-    final AtomicReference<Message> message = new AtomicReference<>();
+  public Sender(JmsTemplate jmsTemplate) {
+    this.jmsTemplate = jmsTemplate;
+  }
 
-    jmsTemplate.convertAndSend(orderNumber, messagePostProcessor -> {
-      message.set(messagePostProcessor);
-      return messagePostProcessor;
+  public String sendOrder(String orderNumber) {
+    String correlationId = UUID.randomUUID().toString();
+    LOGGER.info("sending order='{}' with correlationId='{}'", orderNumber, correlationId);
+
+    // no destination: the message goes to the default destination of the template
+    jmsTemplate.convertAndSend(orderNumber, message -> {
+      message.setJMSCorrelationID(correlationId);
+      return message;
     });
 
-    String messageId = message.get().getJMSMessageID();
-    LOGGER.info("sending OrderNumber='{}' with MessageId='{}'",
-        orderNumber, messageId);
-
-    return messageId;
+    return correlationId;
   }
 
   public String receiveOrderStatus(String correlationId) {
-    String status = (String) jmsTemplate.receiveSelectedAndConvert(
-        statusDestination,
+    // waits for the status with our correlation ID, at most the receive timeout
+    String status = (String) jmsTemplate.receiveSelectedAndConvert(STATUS_QUEUE,
         "JMSCorrelationID = '" + correlationId + "'");
-    LOGGER.info("receive Status='{}' for CorrelationId='{}'", status,
-        correlationId);
+    LOGGER.info("received status='{}' for correlationId='{}'", status, correlationId);
 
     return status;
   }

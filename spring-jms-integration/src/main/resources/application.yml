@@ -2,5 +2,7 @@ spring:
   activemq:
     broker-url: tcp://localhost:61616
 
-destination:
-  integration: integration.q
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

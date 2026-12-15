@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directories:
+      - "/"
+      - "/spring-jms-*"
+    schedule:
+      interval: weekly
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
+
+  # the broker images in the compose.yaml files used to run the examples by hand
+  - package-ecosystem: docker-compose
+    directories:
+      - "/docs"
+      - "/spring-jms-*"
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
