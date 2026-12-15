@@ -1,0 +1,5 @@
+services:
+  activemq:
+    image: apache/activemq:6.3.3
+    ports:
+      - "61616"

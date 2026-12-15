@@ -1,2 +1,9 @@
-activemq:
-  broker-url: tcp://localhost:61616
+spring:
+  activemq:
+    # the broker to connect to, unless Docker Compose starts one
+    broker-url: tcp://localhost:61616
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

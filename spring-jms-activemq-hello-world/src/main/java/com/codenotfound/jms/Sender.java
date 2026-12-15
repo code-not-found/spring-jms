@@ -2,19 +2,24 @@ package com.codenotfound.jms;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.stereotype.Component;
 
+@Component
 public class Sender {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(Sender.class);
+  public static final String HELLOWORLD_QUEUE = "helloworld.q";
 
-  @Autowired
-  private JmsTemplate jmsTemplate;
+  private static final Logger LOGGER = LoggerFactory.getLogger(Sender.class);
+
+  private final JmsTemplate jmsTemplate;
+
+  public Sender(JmsTemplate jmsTemplate) {
+    this.jmsTemplate = jmsTemplate;
+  }
 
   public void send(String message) {
     LOGGER.info("sending message='{}'", message);
-    jmsTemplate.convertAndSend("helloworld.q", message);
+    jmsTemplate.convertAndSend(HELLOWORLD_QUEUE, message);
   }
 }

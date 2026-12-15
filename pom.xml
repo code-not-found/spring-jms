@@ -18,6 +18,7 @@
   <url>https://github.com/code-not-found/spring-jms</url>
 
   <modules>
+    <module>spring-jms-activemq-hello-world</module>
   </modules>
 
 </project>

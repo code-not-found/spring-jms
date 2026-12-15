@@ -1,0 +1,14 @@
+# Start ONE of the brokers, both listen on port 61616:
+#   docker compose -f docs/compose.yaml up -d activemq
+#   docker compose -f docs/compose.yaml up -d artemis
+services:
+  activemq:
+    image: apache/activemq:6.3.3
+    ports:
+      - "61616:61616"
+
+  artemis:
+    image: apache/artemis:2.57.0
+    ports:
+      - "61616:61616"
+      - "8161:8161"
