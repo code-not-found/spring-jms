@@ -27,6 +27,7 @@
     <module>spring-jms-message-selector</module>
     <module>spring-jms-topic</module>
     <module>spring-jms-integration</module>
+    <module>spring-jms-integration-gateway</module>
   </modules>
 
 </project>

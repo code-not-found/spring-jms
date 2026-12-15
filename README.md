@@ -55,7 +55,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring JMS Integration Example](spring-jms-integration/README.md) | A Spring Integration flow in the Java DSL that receives from a queue with a JMS channel adapter, filters and transforms the messages, and sends them on | Up to date |
-| [Spring JMS Integration Gateway Example](spring-jms-integration-gateway/README.md) | Request and reply over JMS with the Spring Integration JMS gateways | Being updated |
+| [Spring JMS Integration Gateway Example](spring-jms-integration-gateway/README.md) | Request and reply over JMS behind a plain Java interface, with a messaging gateway and the JMS outbound and inbound gateways of Spring Integration | Up to date |
 
 ## Requirements
 

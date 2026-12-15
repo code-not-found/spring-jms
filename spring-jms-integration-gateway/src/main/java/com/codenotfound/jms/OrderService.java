@@ -2,23 +2,16 @@ package com.codenotfound.jms;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.messaging.Message;
-import org.springframework.messaging.support.MessageBuilder;
+import org.springframework.stereotype.Service;
 
+@Service
 public class OrderService {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(OrderService.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(OrderService.class);
 
-  public Message<?> order(Message<?> order) {
-    LOGGER.info("received order='{}'", order);
-
-    Message<?> status = MessageBuilder.withPayload("Accepted")
-        .setHeader("jms_correlationId",
-            order.getHeaders().get("jms_messageId"))
-        .setReplyChannelName("inboundOrderResponseChannel").build();
-    LOGGER.info("sending status='{}'", status);
-
+  public String process(String order) {
+    String status = order.startsWith("order-") ? "Accepted" : "Rejected";
+    LOGGER.info("processed order='{}' with status='{}'", order, status);
     return status;
   }
 }
