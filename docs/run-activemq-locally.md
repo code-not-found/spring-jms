@@ -105,16 +105,20 @@ The Artemis image contains the `artemis` command line tool. To send a message to
 docker compose -f docs/compose.yaml exec artemis ./bin/artemis producer --destination queue://helloworld.q --message-count 1 --message "Hello from the Artemis CLI" --user artemis --password artemis
 ```
 
-`artemis queue stat` shows the queues and the number of messages on them:
+`artemis queue stat` shows the number of consumers and messages of a queue:
 
 ```bash
-docker compose -f docs/compose.yaml exec artemis ./bin/artemis queue stat --user artemis --password artemis
+docker compose -f docs/compose.yaml exec artemis ./bin/artemis queue stat --user artemis --password artemis --queueName helloworld.q
 ```
 
 ```text
-|NAME              |ADDRESS           |CONSUMER|MESSAGE|MESSAGES|DELIVERING|MESSAGES|SCHEDULED|ROUTING|INTERNAL|
-|helloworld.q      |helloworld.q      |   0    |   1   |   1    |    0     |   0    |    0    |ANYCAST| false  |
+Connection brokerURL = tcp://localhost:61616
+|NAME        |ADDRESS     |CONSUMER|MESSAGE|MESSAGES|DELIVERING|MESSAGES|SCHEDULED|ROUTING|INTERNAL|
+|            |            | COUNT  | COUNT | ADDED  |  COUNT   | ACKED  |  COUNT  | TYPE  |        |
+|helloworld.q|helloworld.q|   0    |   1   |   1    |    0     |   0    |    0    |ANYCAST| false  |
 ```
+
+The message waits on the queue (`MESSAGE COUNT` 1) until a consumer takes it, for example the [Spring JMS Artemis Example](../spring-jms-artemis-hello-world/README.md) started with `--spring.docker.compose.enabled=false`.
 
 Artemis also has a web console: open [http://localhost:8161/console](http://localhost:8161/console) and log in with `artemis` / `artemis`. It shows the addresses and queues of the broker, and you can browse and send messages from it.
 

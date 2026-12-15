@@ -1,0 +1,6 @@
+services:
+  artemis:
+    image: apache/artemis:2.57.0
+    ports:
+      - "61616"
+      - "8161:8161"

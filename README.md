@@ -27,7 +27,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Spring JMS ActiveMQ Example](spring-jms-activemq-hello-world/README.md) | Send and receive a message with `JmsTemplate` and `@JmsListener` on Apache ActiveMQ, using Spring Boot auto-configuration | Up to date |
-| [Spring JMS Artemis Example](spring-jms-artemis-hello-world/README.md) | The same with Apache Artemis, the next generation broker | Being updated |
+| [Spring JMS Artemis Example](spring-jms-artemis-hello-world/README.md) | The same with Apache Artemis, the next generation broker | Up to date |
 
 ### Sending and receiving
 

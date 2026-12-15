@@ -1,2 +1,12 @@
-artemis:
-  broker-url: tcp://localhost:61616
+spring:
+  artemis:
+    # the broker to connect to, unless Docker Compose starts one
+    broker-url: tcp://localhost:61616
+    # the user that the Artemis Docker image creates
+    user: artemis
+    password: artemis
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO
