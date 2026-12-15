@@ -41,7 +41,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring JMS Message Converter Example](spring-jms-message-converter/README.md) | Send and receive Java objects as JSON with a message converter | Being updated |
+| [Spring JMS Message Converter Example](spring-jms-message-converter/README.md) | Send and receive Java objects as JSON with the `JacksonJsonMessageConverter`, and control which types a message can turn into | Up to date |
 | [Spring JMS Message Selector Example](spring-jms-message-selector/README.md) | Let a listener receive only the messages it is interested in | Being updated |
 
 ### Publish/subscribe

@@ -23,6 +23,7 @@
     <module>spring-jms-jmstemplate</module>
     <module>spring-jms-listener</module>
     <module>spring-jms-annotations</module>
+    <module>spring-jms-message-converter</module>
   </modules>
 
 </project>
