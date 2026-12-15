@@ -26,7 +26,9 @@ public class StatusMessageListener implements MessageListener {
   public void onMessage(Message message) {
     if (message instanceof TextMessage textMessage) {
       try {
-        LOGGER.info("received status='{}'", textMessage.getText());
+        // replace the line breaks, so a message can't add fake lines to the log
+        String status = textMessage.getText().replaceAll("[\r\n]", "_");
+        LOGGER.info("received status='{}'", status);
         latch.countDown();
       } catch (JMSException e) {
         LOGGER.error("unable to read the message text", e);

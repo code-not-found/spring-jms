@@ -313,7 +313,9 @@ public class StatusMessageListener implements MessageListener {
   public void onMessage(Message message) {
     if (message instanceof TextMessage textMessage) {
       try {
-        LOGGER.info("received status='{}'", textMessage.getText());
+        // replace the line breaks, so a message can't add fake lines to the log
+        String status = textMessage.getText().replaceAll("[\r\n]", "_");
+        LOGGER.info("received status='{}'", status);
         latch.countDown();
       } catch (JMSException e) {
         LOGGER.error("unable to read the message text", e);
@@ -324,6 +326,8 @@ public class StatusMessageListener implements MessageListener {
   }
 }
 ```
+
+The text of a message comes from outside the application, so the listener replaces the line breaks in it before it logs the text. Otherwise a message with a line break could add a fake line to the log: this is called [log injection](https://community.owasp.org/attacks/Log_Injection), and SonarQube reports it as rule S5145.
 
 To register it, `ListenerConfig` implements `JmsListenerConfigurer`. In `configureJmsListeners()`, a `SimpleJmsListenerEndpoint` describes the listener (its id, the destination and the `MessageListener`), and the registrar creates the container for it, just like it does for a `@JmsListener` method. Without a container factory, the registrar uses the default one: `jmsListenerContainerFactory`.
 
