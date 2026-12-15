@@ -1,5 +1,11 @@
-activemq:
-  broker-url: tcp://localhost:61616
+spring:
+  activemq:
+    broker-url: tcp://localhost:61616
+  jms:
+    # send to and listen on topics instead of queues
+    pub-sub-domain: true
 
-destination:
-  topic: topic.t
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

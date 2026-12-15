@@ -48,7 +48,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Spring JMS Topic Example](spring-jms-topic/README.md) | Publish a message to a topic and receive it with multiple subscribers | Being updated |
+| [Spring JMS Topic Example](spring-jms-topic/README.md) | Publish a message to a topic so that every subscriber gets a copy, and keep messages for an absent subscriber with a durable subscription | Up to date |
 
 ### Spring Integration
 

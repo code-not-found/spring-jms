@@ -25,6 +25,7 @@
     <module>spring-jms-annotations</module>
     <module>spring-jms-message-converter</module>
     <module>spring-jms-message-selector</module>
+    <module>spring-jms-topic</module>
   </modules>
 
 </project>
