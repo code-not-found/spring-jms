@@ -15,6 +15,9 @@ are checked:
 * Java: the java.version property
 * the tools in TOOL_PROPERTIES: the pom.xml property named there, e.g. joinfaces.version
 
+Only the tools a README lists are checked, so a plain Java tutorial without Spring Boot simply
+leaves "* Spring Boot" out of its list.
+
 A version that is managed by a BOM is not in the pom.xml. Write it with "(managed by ...)",
 e.g. "* PrimeFaces 16.0 (managed by JoinFaces)" or "* gRPC Java 1.84 (managed by Spring Boot)":
 it is skipped when the pom.xml does not set the property, so check it by hand when the BOM
@@ -45,6 +48,18 @@ TOOL_PROPERTIES = {
     "Spring gRPC": "spring-grpc.version",
     "gRPC Java": "grpc-java.version",
     "Protocol Buffers": "protobuf-java.version",
+    "Jakarta XML Binding": "jakarta.xml.bind-api.version",
+    "Eclipse Implementation of JAXB": "jaxb-runtime.version",
+    "JUnit": "junit.version",
+    "AssertJ": "assertj.version",
+    "SLF4J": "slf4j.version",
+    "Logback": "logback.version",
+    "Log4j": "log4j2.version",
+    "Apache CXF": "cxf.version",
+    "Spring Framework": "spring.version",
+    "Jakarta Messaging": "jakarta.jms-api.version",
+    "Apache ActiveMQ": "activemq.version",
+    "Jackson": "jackson.version",
 }
 MANAGED_MARKER = "(managed by "
 BLOCK = re.compile(r"^```(\w+)\n(.*?)^```", re.MULTILINE | re.DOTALL)
