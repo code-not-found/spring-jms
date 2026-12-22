@@ -87,7 +87,7 @@ The project has the same dependencies as the [Spring JMS Integration Example](..
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -314,7 +314,7 @@ Run the tests from the project root folder (on Windows, use `mvnw` instead of `.
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T17:51:38.773+01:00  INFO 47700 --- [           main] c.c.jms.SpringJmsApplicationTest         : Started SpringJmsApplicationTest in 1.269 seconds (process running for 2.074)
 2026-12-15T17:51:39.176+01:00  INFO 47700 --- [           main] com.codenotfound.jms.OrderFlow           : sending request order-001

@@ -65,7 +65,7 @@ The project contains the [Maven wrapper](https://maven.apache.org/tools/wrapper/
 
 The below link opens [Spring Initializr](https://start.spring.io/) with all the options of this example already filled in. The selected dependencies are **Spring for Apache ActiveMQ Artemis** and **Docker Compose Support**.
 
-**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.0&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-jms-artemis-hello-world&name=spring-jms-artemis-hello-world&description=Spring%20JMS%20Artemis%20Example&packageName=com.codenotfound.jms&dependencies=artemis,docker-compose)**
+**[Open the pre-filled Spring Initializr form](https://start.spring.io/#!type=maven-project&language=java&platformVersion=4.2.1&packaging=jar&jvmVersion=25&groupId=com.codenotfound&artifactId=spring-jms-artemis-hello-world&name=spring-jms-artemis-hello-world&description=Spring%20JMS%20Artemis%20Example&packageName=com.codenotfound.jms&dependencies=artemis,docker-compose)**
 
 Compared to the ActiveMQ tutorial, the dependencies are:
 
@@ -83,7 +83,7 @@ Compared to the ActiveMQ tutorial, the dependencies are:
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -338,7 +338,7 @@ The result is a successful build. The `DockerComposeTest` runs first; without Do
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T17:03:47.851+01:00  INFO 26484 --- [           main] c.c.jms.SpringJmsApplicationTest         : Started SpringJmsApplicationTest in 0.513 seconds (process running for 10.994)
 2026-12-15T17:03:47.857+01:00  INFO 26484 --- [           main] com.codenotfound.jms.Sender              : sending message='Hello Spring JMS Artemis!'
