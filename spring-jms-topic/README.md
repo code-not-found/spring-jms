@@ -76,7 +76,7 @@ The project has the same dependencies as the [ActiveMQ tutorial](../spring-jms-a
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -431,7 +431,7 @@ Run the tests from the project root folder (on Windows, use `mvnw` instead of `.
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T17:41:07.353+01:00  INFO 49352 --- [           main] c.c.jms.SpringJmsApplicationTest         : Started SpringJmsApplicationTest in 0.923 seconds (process running for 1.729)
 2026-12-15T17:41:11.368+01:00  INFO 49352 --- [           main] com.codenotfound.jms.Sender              : publishing order='order-003'

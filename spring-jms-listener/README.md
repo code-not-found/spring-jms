@@ -92,7 +92,7 @@ The project uses `spring-boot-starter-activemq` for Spring JMS and the ActiveMQ 
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -452,7 +452,7 @@ Run the tests from the project root folder (on Windows, use `mvnw` instead of `.
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
 
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T17:13:15.576+01:00  INFO 42840 --- [           main] c.c.jms.SpringJmsApplicationTest         : Started SpringJmsApplicationTest in 1.139 seconds (process running for 2.226)
 2026-12-15T17:13:16.074+01:00  INFO 42840 --- [           main] com.codenotfound.jms.Sender              : sending order='order-001'
