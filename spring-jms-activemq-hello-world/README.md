@@ -1,5 +1,7 @@
 # Spring JMS ActiveMQ Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-activemq-hello-world/)._
+
 This guide walks you through the process of sending and receiving a message with [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html), [Apache ActiveMQ](https://activemq.apache.org/), [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). It is the starting point for the other tutorials in this repository, so it is a good place to begin if you are new to Spring JMS.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with a **sender** that sends a message to an Activ
 
 ## What You Need
 
-* About 15 minutes
+* About 15 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else for the test: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker, so you don't need to install Maven or ActiveMQ.

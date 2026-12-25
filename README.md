@@ -6,6 +6,8 @@
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=code-not-found_spring-jms&metric=coverage)](https://sonarcloud.io/summary/new_code?id=code-not-found_spring-jms)
 [![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
+_These tutorials are also on [codenotfound.com](https://codenotfound.com/topics/spring-jms/)._
+
 Hands-on tutorials that get you up and running with [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html) and [Spring Boot](https://spring.io/projects/spring-boot), using [Apache ActiveMQ](https://activemq.apache.org/) and [Apache Artemis](https://artemis.apache.org/) as the message broker.
 
 Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and a test that proves it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Spring Boot 4.2** and **Java 25**.

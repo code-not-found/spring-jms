@@ -1,5 +1,7 @@
 # Spring JMS JmsTemplate Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-jmstemplate/)._
+
 This guide walks you through the process of sending and synchronously receiving messages with the [`JmsTemplate`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jms/core/JmsTemplate.html) of [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html), and with the `JmsClient` that Spring Framework 7 added next to it. You will use them for a request and reply over two queues, matched with a correlation ID.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends an **order** to an `order.q` queue. A l
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

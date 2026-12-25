@@ -1,5 +1,7 @@
 # Spring JMS Message Converter Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-message-converter/)._
+
 This guide walks you through sending and receiving Java objects as JSON with [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html). You configure Spring's [`JacksonJsonMessageConverter`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jms/support/converter/JacksonJsonMessageConverter.html), and Spring Boot puts it on the `JmsTemplate` and the `@JmsListener` containers, so the rest of the code sends and receives plain Java objects.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends an `Order` to a queue as a JSON text me
 
 ## What You Need
 
-* About 15 minutes
+* About 9 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.
