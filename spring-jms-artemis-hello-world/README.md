@@ -1,5 +1,7 @@
 # Spring JMS Artemis Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-artemis-hello-world/)._
+
 This guide walks you through the process of sending and receiving a message with [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html), [Apache Artemis](https://artemis.apache.org/), [Spring Boot](https://spring.io/projects/spring-boot) and [Maven](https://maven.apache.org/). It is the same Hello World as the [Spring JMS ActiveMQ Example](../spring-jms-activemq-hello-world/README.md), but with Artemis as the broker. Only the broker-specific parts change, so this guide focuses on those.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with a **sender** that sends a message to an Artem
 
 ## What You Need
 
-* About 15 minutes
+* About 11 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else for the test: the Maven wrapper downloads Maven for you, and the test starts its own embedded Artemis server, so you don't need to install Maven or Artemis.

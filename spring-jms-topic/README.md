@@ -1,5 +1,7 @@
 # Spring JMS Topic Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-topic/)._
+
 This guide walks you through publish/subscribe messaging with [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html): you send a message to a topic, and every subscriber of the topic gets a copy. You will also see how a durable subscription keeps the messages for a subscriber that is away.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that publishes orders to a topic, with three subsc
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

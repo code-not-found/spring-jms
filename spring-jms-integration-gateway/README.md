@@ -1,5 +1,7 @@
 # Spring JMS Integration Gateway Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-integration-gateway/)._
+
 This guide walks you through request and reply over JMS with the gateways of [Spring Integration](https://docs.spring.io/spring-integration/reference/). Your code calls a plain Java interface and gets the reply as the return value, while Spring Integration sends the request to a queue, and the service on the other side answers it.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with both sides of a request and reply: an `OrderG
 
 ## What You Need
 
-* About 15 minutes
+* About 7 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

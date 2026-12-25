@@ -1,5 +1,7 @@
 # Spring JMS Listener Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-listener/)._
+
 This guide walks you through the message listener containers of [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html): the machinery that receives messages for your `@JmsListener` methods. You will see the two container types, how Spring Boot creates and configures them, how to add a second container factory, and how to register a plain JMS `MessageListener` without an annotation.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application in which an **order** listener receives an order a
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

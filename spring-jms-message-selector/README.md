@@ -1,5 +1,7 @@
 # Spring JMS Message Selector Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-message-selector/)._
+
 This guide walks you through filtering the messages that a [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html) listener receives with a message selector: a condition on the headers and properties of a message, which the broker checks before it hands the message to the listener.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application that sends orders to a single queue, with the coun
 
 ## What You Need
 
-* About 15 minutes
+* About 9 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

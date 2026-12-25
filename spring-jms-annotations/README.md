@@ -1,5 +1,7 @@
 # Spring JMS Annotations Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-annotations/)._
+
 This guide walks you through what a [`@JmsListener`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jms/annotation/JmsListener.html) method of [Spring JMS](https://docs.spring.io/spring-framework/reference/integration/jms.html) can do besides receiving a `String`: get the headers and properties of a message, reply with its return value, consume with several threads, and be stopped and started while the application runs.
 
 ## What You Will Build
@@ -14,7 +16,7 @@ An automated test checks each of them against an embedded ActiveMQ broker.
 
 ## What You Need
 
-* About 15 minutes
+* About 12 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.

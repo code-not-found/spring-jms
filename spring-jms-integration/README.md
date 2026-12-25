@@ -1,5 +1,7 @@
 # Spring JMS Integration Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/spring-jms-integration/)._
+
 This guide walks you through connecting JMS to an application with [Spring Integration](https://docs.spring.io/spring-integration/reference/). You write a flow that receives orders from a queue, filters and transforms them, and sends the result to another queue, with the JMS channel adapters and the Java DSL of Spring Integration.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build an application with an integration flow between three queues: val
 
 ## What You Need
 
-* About 15 minutes
+* About 7 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the test starts its own embedded broker.
